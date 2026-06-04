@@ -1,0 +1,192 @@
+/*
+Theme Name:   BUZZ MESHI
+Theme URI:    https://buzz-meshi.com
+Description:  BUZZ MESHI 専用テーマ — ダークモード・ネオン配色・ストリートフード美学
+Version:      1.0.0
+Author:       BUZZ MESHI
+Template:     twentytwentyfour
+Text Domain:  buzz-meshi
+*/
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   カラーパレット（Notion 企画書準拠）
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+    --bm-bg-main:    #0D0D0D;
+    --bm-bg-card:    #1A1A2E;
+    --bm-accent1:    #FF6B35;   /* ネオンオレンジ: CTA・ボタン */
+    --bm-accent2:    #FFD23F;   /* ホットイエロー: 星評価 */
+    --bm-text-main:  #F5F5F0;
+    --bm-text-sub:   #9B9B9B;
+    --bm-link:       #FF2D7B;   /* ネオンピンク */
+    --bm-success:    #7ED957;   /* ライム: スコア高 */
+
+    --bm-font-heading: 'Noto Sans JP', sans-serif;
+    --bm-font-body:    'Noto Sans JP', sans-serif;
+    --bm-font-accent:  'Bebas Neue', 'Impact', sans-serif;
+    --bm-font-mono:    'Space Grotesk', monospace;
+}
+
+/* ── ベースリセット ──────────────────────────────────────────────────────── */
+body {
+    background-color: var(--bm-bg-main) !important;
+    color: var(--bm-text-main) !important;
+    font-family: var(--bm-font-body);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+a {
+    color: var(--bm-link);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+a:hover { color: var(--bm-accent1); }
+
+/* ── ヘッダー ───────────────────────────────────────────────────────────── */
+.wp-block-template-part[data-slug="header"],
+header.wp-block-group {
+    background: #0D0D0D;
+    border-bottom: 2px solid var(--bm-accent1);
+}
+
+.site-title a {
+    font-family: var(--bm-font-accent);
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    color: var(--bm-accent1) !important;
+    text-shadow: 0 0 20px rgba(255,107,53,0.5);
+}
+
+/* ── ナビゲーション ─────────────────────────────────────────────────────── */
+.wp-block-navigation a {
+    color: var(--bm-text-main) !important;
+    font-weight: 600;
+}
+.wp-block-navigation a:hover { color: var(--bm-accent1) !important; }
+
+/* ── コンテンツエリア ────────────────────────────────────────────────────── */
+.wp-block-post-content,
+.entry-content,
+.wp-site-blocks main {
+    color: var(--bm-text-main);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--bm-text-main);
+    font-family: var(--bm-font-heading);
+    font-weight: 900;
+    line-height: 1.3;
+}
+
+h2 { color: var(--bm-accent1); border-left: 4px solid var(--bm-accent1); padding-left: 12px; }
+h3 { color: var(--bm-accent2); }
+
+/* ── 記事カード ─────────────────────────────────────────────────────────── */
+.wp-block-post {
+    background: var(--bm-bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #222;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.wp-block-post:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(255,107,53,0.2);
+}
+
+.wp-block-post-title a {
+    color: var(--bm-text-main) !important;
+    font-weight: 700;
+    font-size: 18px;
+}
+.wp-block-post-title a:hover { color: var(--bm-accent1) !important; }
+
+/* ── CTAボタン ──────────────────────────────────────────────────────────── */
+.wp-block-button__link,
+.wp-element-button {
+    background: var(--bm-accent1) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.wp-block-button__link:hover {
+    background: #e55c28 !important;
+    box-shadow: 0 0 16px rgba(255,107,53,0.5);
+}
+
+/* ── 記事ページ本文 ─────────────────────────────────────────────────────── */
+.entry-content p,
+.wp-block-post-content p {
+    color: var(--bm-text-main);
+    line-height: 1.85;
+}
+
+/* 材料・手順リスト */
+.entry-content ul li,
+.entry-content ol li {
+    color: var(--bm-text-main);
+    margin-bottom: 6px;
+}
+.entry-content ul li::marker { color: var(--bm-accent1); }
+.entry-content ol li::marker { color: var(--bm-accent2); font-weight: 700; }
+
+/* 引用・強調 */
+.wp-block-quote {
+    border-left: 4px solid var(--bm-link);
+    background: var(--bm-bg-card);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+}
+strong { color: var(--bm-accent1); }
+code   { background: #222; color: var(--bm-accent2); padding: 2px 6px; border-radius: 4px; }
+
+/* ── メタ情報 ───────────────────────────────────────────────────────────── */
+.wp-block-post-date,
+.wp-block-post-author,
+.post-meta {
+    color: var(--bm-text-sub);
+    font-size: 13px;
+}
+
+/* ── アフィリエイト商品カルーセル ──────────────────────────────────────── */
+.bm-affiliate-carousel {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bm-accent1) transparent;
+}
+.bm-affiliate-card {
+    min-width: 200px;
+    background: var(--bm-bg-card);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 12px;
+    flex-shrink: 0;
+}
+
+/* ── フッター ───────────────────────────────────────────────────────────── */
+footer, .wp-block-template-part[data-slug="footer"] {
+    background: #0a0a0a !important;
+    border-top: 1px solid #222;
+    color: var(--bm-text-sub) !important;
+}
+
+/* ── サイドバー / ウィジェット ──────────────────────────────────────────── */
+.widget-area, .wp-block-widget-area {
+    background: var(--bm-bg-card);
+    border-radius: 8px;
+    padding: 16px;
+    border: 1px solid #333;
+}
+
+/* ── レスポンシブ ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .site-title a { font-size: 22px; }
+    h2 { font-size: 20px; }
+}

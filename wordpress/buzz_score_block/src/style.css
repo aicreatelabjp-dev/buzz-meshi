@@ -1,0 +1,176 @@
+/* ── BUZZスコアウィジェット フロントエンドスタイル ─────────────────────── */
+
+.buzz-score-widget {
+    background: #1A1A2E;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 32px 0;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: #F5F5F0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ネオン上部ライン */
+.buzz-score-widget::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #FF6B35, #FF2D7B, #FFD23F);
+}
+
+/* ヘッダー */
+.buzz-score-header {
+    margin-bottom: 16px;
+}
+
+.buzz-score-title {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #FF6B35;
+    text-transform: uppercase;
+}
+
+/* レーダーチャート */
+.buzz-radar-chart {
+    display: block;
+    max-width: 300px;
+    margin: 0 auto 20px;
+}
+
+/* バー表示 */
+.buzz-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.buzz-bar-row {
+    display: grid;
+    grid-template-columns: 140px 60px 1fr 28px;
+    align-items: center;
+    gap: 8px;
+}
+
+.buzz-bar-label {
+    font-size: 12px;
+    color: #F5F5F0;
+    white-space: nowrap;
+}
+
+.buzz-bar-tier {
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.buzz-bar-track {
+    background: #333;
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.buzz-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s ease;
+}
+
+.buzz-bar-score {
+    font-size: 11px;
+    color: #9B9B9B;
+    text-align: right;
+}
+
+/* ── 総合バッジ ─────────────────────────────────────────────────────────── */
+
+.buzz-rank-badge {
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    border: 2px solid currentColor;
+    margin-top: 8px;
+}
+
+/* ノーマル */
+.buzz-rank--normal {
+    color: #9B9B9B;
+    border-color: #9B9B9B;
+    background: rgba(155,155,155,0.1);
+}
+
+/* メガ */
+.buzz-rank--mega {
+    color: #FF6B35;
+    border-color: #FF6B35;
+    background: rgba(255,107,53,0.1);
+    text-shadow: 0 0 10px rgba(255,107,53,0.5);
+}
+
+/* ギガ */
+.buzz-rank--giga {
+    color: #FFD23F;
+    border-color: #FFD23F;
+    background: rgba(255,210,63,0.1);
+    text-shadow: 0 0 12px rgba(255,210,63,0.6);
+    animation: buzz-pulse 2s ease-in-out infinite;
+}
+
+/* テラ */
+.buzz-rank--tera {
+    color: #FF2D7B;
+    border-color: #FF2D7B;
+    background: rgba(255,45,123,0.15);
+    text-shadow: 0 0 20px rgba(255,45,123,0.8), 0 0 40px rgba(255,45,123,0.4);
+    animation: buzz-flame 1.2s ease-in-out infinite alternate;
+    position: relative;
+}
+
+.buzz-rank--tera::after {
+    content: '🌋';
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: buzz-shake 0.4s ease-in-out infinite alternate;
+}
+
+/* ── アニメーション ──────────────────────────────────────────────────────── */
+
+@keyframes buzz-pulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(255,210,63,0.3); }
+    50%       { box-shadow: 0 0 20px rgba(255,210,63,0.7); }
+}
+
+@keyframes buzz-flame {
+    0%   { box-shadow: 0 0 15px rgba(255,45,123,0.5); transform: scale(1.00); }
+    100% { box-shadow: 0 0 35px rgba(255,45,123,0.9); transform: scale(1.02); }
+}
+
+@keyframes buzz-shake {
+    0%   { transform: translateY(-50%) rotate(-5deg); }
+    100% { transform: translateY(-50%) rotate(5deg); }
+}
+
+/* ── レスポンシブ ────────────────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+    .buzz-bar-row {
+        grid-template-columns: 120px 50px 1fr 24px;
+        gap: 4px;
+    }
+    .buzz-bar-label { font-size: 11px; }
+    .buzz-rank-badge { font-size: 16px; padding: 12px; }
+    .buzz-radar-chart { max-width: 240px; }
+}

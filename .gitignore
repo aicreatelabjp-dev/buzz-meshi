@@ -1,0 +1,18 @@
+.env
+*コピー*
+* - コピー*
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.db
+data/*.json
+data/*.jsonl
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+logs/
+wordpress/auth.png
+node_modules/

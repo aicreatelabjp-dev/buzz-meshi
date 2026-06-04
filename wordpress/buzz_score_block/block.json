@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "buzz-meshi/buzz-score",
+  "version": "1.0.0",
+  "title": "BUZZ Score Widget",
+  "category": "widgets",
+  "icon": "star-filled",
+  "description": "海外バズ料理の6軸BUZZスコアをレーダーチャートで表示",
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "calorie":    { "type": "number", "default": 5 },
+    "taste":      { "type": "number", "default": 5 },
+    "easy":       { "type": "number", "default": 5 },
+    "photogenic": { "type": "number", "default": 5 },
+    "addictive":  { "type": "number", "default": 5 },
+    "value":      { "type": "number", "default": 5 },
+    "buzzRank":   { "type": "string", "default": "BUZZ MESHI" }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle":  "file:./editor.css",
+  "style":        "file:./style.css",
+  "viewScript":   "file:./view.js"
+}

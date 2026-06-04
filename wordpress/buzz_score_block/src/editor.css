@@ -1,0 +1,4 @@
+/* エディタ内プレビュー用スタイル（style.css を継承） */
+.buzz-score-editor .buzz-score-widget {
+    pointer-events: none; /* エディタ内ではクリック無効 */
+}
